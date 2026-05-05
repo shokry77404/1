@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مصر الخالدة | Egypt Eternal - رحلة العمر</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  
+  <!-- GSAP & AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <style>
+    /* -----------------------------------------------------------
+       RESET & VARIABLES - LUXURY EGYPTIAN THEME
+    ----------------------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --sand: #E8D5A3;
+      --sand-dark: #C9A96E;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #B8860B;
+      --teal: #008080;
+      --teal-light: #20B2AA;
+      --navy: #0A1C2E;
+      --navy-light: #1A3A4F;
+      --cream: #FFF8E7;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --shadow-sm: 0 10px 30px rgba(0,0,0,0.08);
+      --shadow-md: 0 20px 40px rgba(0,0,0,0.12);
+      --shadow-lg: 0 30px 60px rgba(0,0,0,0.2);
+      --shadow-gold: 0 15px 35px rgba(212, 175, 55, 0.25);
+      --gradient-sand: linear-gradient(135deg, #E8D5A3, #D4AF37);
+      --gradient-teal: linear-gradient(135deg, #008080, #20B2AA);
+      --gradient-night: linear-gradient(145deg, #0A1C2E, #06212E);
+      --glass-white: rgba(255, 255, 255, 0.15);
+      --glass-dark: rgba(10, 28, 46, 0.7);
+      --border-radius: 28px;
+      --border-radius-sm: 18px;
+      --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    body.dark-mode {
+      --cream: #0A1C2E;
+      --navy: #F5EAD7;
+      --shadow-sm: 0 10px 30px rgba(0,0,0,0.3);
+      background-color: #06121C;
+    }
+
+    /* Smooth Scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Custom Cursor */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+    }
+    .cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold-light);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.15s ease;
+    }
+
+    /* Loader Premium */
+    .loader-premium {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transition: opacity 0.8s, visibility 0.8s;
+    }
+    .loader-premium.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .anubis-loader {
+      font-size: 5rem;
+      animation: pulseGlow 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px var(--gold));
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 5px var(--gold); }
+      50% { transform: scale(1.1); text-shadow: 0 0 25px var(--gold); }
+    }
+    .progress-bar {
+      width: 200px;
+      height: 3px;
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--gold);
+      animation: loadProgress 1.5s ease forwards;
+    }
+    @keyframes loadProgress { to { width: 100%; } }
+
+    /* Toast Notification Modern */
+    .toast-luxury {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: rgba(10, 28, 46, 0.95);
+      backdrop-filter: blur(16px);
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-weight: 600;
+      z-index: 10001;
+      transform: translateX(-150%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+      border-right: 4px solid var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .toast-luxury.show { transform: translateX(0); }
+
+    /* Popup Offer */
+    .popup-offer {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: linear-gradient(145deg, rgba(10,28,46,0.98), rgba(6,33,46,0.98));
+      backdrop-filter: blur(25px);
+      border-radius: 40px;
+      padding: 2.5rem;
+      max-width: 450px;
+      width: 90%;
+      z-index: 10002;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      text-align: center;
+      border: 1px solid var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .popup-offer.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(10, 28, 46, 0.85);
+      backdrop-filter: blur(20px);
+      padding: 0.7rem 0;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hero Section New */
+    .hero-new {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-content-new {
+      position: relative;
+      z-index: 3;
+    }
+    .glow-text {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textGlow 3s infinite;
+    }
+    @keyframes textGlow {
+      0%, 100% { text-shadow: 0 0 20px rgba(212,175,55,0.3); }
+      50% { text-shadow: 0 0 40px rgba(212,175,55,0.6); }
+    }
+
+    /* Floating Cards */
+    .trip-card-new, .plan-card-new {
+      background: var(--glass-white);
+      backdrop-filter: blur(12px);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .trip-card-new:hover, .plan-card-new:hover {
+      transform: translateY(-20px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    /* Grid Layouts */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(95deg, var(--gold), var(--gold-dark));
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+    .btn-gold:hover { transform: scale(1.05); box-shadow: var(--shadow-gold); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader-premium" id="loader">
+    <div class="anubis-loader">𓂀</div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div style="color: var(--gold);">فَتْحُ مِصْرَ الخَالِدَةِ...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastContainer"></div>
+
+  <!-- Popup Offer -->
+  <div class="popup-offer" id="offerPopup">
+    <i class="fas fa-scroll" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+    <h2 style="color: var(--gold); margin-bottom: 1rem;">𐎁 عرض الفرعون الذهبي</h2>
+    <p style="color: white; margin-bottom: 1.5rem;">خصم 30% على الباقات الشاملة + إقامة مجانية ليلتين في فندق 5 نجوم</p>
+    <button id="closeOfferBtn" class="btn-gold" style="padding: 0.7rem 2rem;">اغتنم الفرصة</button>
+  </div>
+
+  <!-- Chat Assistant Floating -->
+  <div style="position: fixed; bottom: 30px; right: 30px; z-index: 1000;">
+    <div id="chatFloater" style="width: 60px; height: 60px; background: var(--gradient-sand); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-gold);">
+      <i class="fas fa-robot" style="font-size: 1.8rem; color: var(--navy);"></i>
+    </div>
+    <div id="chatBox" style="position: absolute; bottom: 80px; right: 0; width: 300px; background: var(--glass-dark); backdrop-filter: blur(16px); border-radius: 25px; padding: 1rem; display: none; flex-direction: column; gap: 10px; border: 1px solid var(--gold);">
+      <div id="chatMessages" style="max-height: 200px; overflow-y: auto; color: white; font-size: 0.85rem;"></div>
+      <div style="display: flex; gap: 8px;"><input type="text" id="chatInput" placeholder="اسأل عن العروض..." style="flex:1; border-radius: 40px; border: none; padding: 8px;"><button id="chatSend" style="background: var(--gold); border: none; border-radius: 40px; padding: 0 12px;">إرسال</button></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" style="display: flex; align-items: center; gap: 8px; color: var(--gold); font-size: 1.7rem; font-weight: 900;">
+        <span>𓋴𓅓𓎛</span> <span style="color: white;">مصر الخالدة</span>
+      </div>
+      <ul class="nav-links" id="navLinks" style="display: flex; gap: 2rem; list-style: none;">
+        <li><a href="#home" class="nav-link" style="color: white; text-decoration: none;">الرئيسية</a></li>
+        <li><a href="#trips" class="nav-link" style="color: white; text-decoration: none;">الرحلات</a></li>
+        <li><a href="#plans" class="nav-link" style="color: white; text-decoration: none;">الباقات</a></li>
+        <li><a href="#gallery" class="nav-link" style="color: white; text-decoration: none;">المعرض</a></li>
+        <li><a href="#contact" class="nav-link" style="color: white; text-decoration: none;">اتصل بنا</a></li>
+      </ul>
+      <div style="display: flex; gap: 1rem;">
+        <button id="darkModeToggle" style="background: rgba(255,255,255,0.2); border: none; width: 40px; height: 40px; border-radius: 50%; color: white;"><i class="fas fa-moon"></i></button>
+        <div class="hamburger" id="hamburger" style="display: none; cursor: pointer;"><i class="fas fa-bars" style="color: white; font-size: 1.5rem;"></i></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section Enhanced -->
+  <section class="hero-new" id="home">
+    <canvas class="hero-canvas" id="pyramidCanvas"></canvas>
+    <div class="hero-overlay" style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: 1;"></div>
+    <div class="hero-content-new" data-aos="zoom-in-up" style="z-index: 2; padding: 0 1.5rem;">
+      <div style="letter-spacing: 3px; color: var(--gold); font-weight: 600;">رحلتك تبدأ من هنا</div>
+      <h1 class="glow-text">اكتشف كنوز<br>الفراعنة</h1>
+      <p style="color: white; font-size: 1.2rem; margin: 1.5rem 0; max-width: 600px; margin-left: auto; margin-right: auto;">بين أهرامات الجيزة الخالدة وجمال البحر الأحمر الفاتن</p>
+      <a href="#trips" class="btn-gold" style="display: inline-block; text-decoration: none; color: var(--navy);">استكشف العروض <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; animation: bounce 2s infinite;">
+      <i class="fas fa-chevron-down" style="color: white; font-size: 1.8rem;"></i>
+    </div>
+  </section>
+
+  <!-- Trips Section Modern -->
+  <section id="trips" style="padding: 6rem 2rem;">
+    <div class="container" style="max-width: 1300px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 4rem;" data-aos="fade-up">
+        <span style="color: var(--gold); font-weight: 800;">وجهات أحلام</span>
+        <h2 style="font-size: 2.5rem;">أروع الوجهات السياحية في مصر</h2>
+      </div>
+      <div class="grid-3">
+        <div class="trip-card-new" data-aos="flip-right">
+          <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=600" style="width:100%; height: 240px; object-fit: cover;">
+          <div style="padding: 1.5rem;">
+            <h3>الأقصر & أسوان</h3>
+            <p style="color: var(--teal-light);">رحلة عبر التاريخ بين معابد الكرنك ووادي الملوك</p>
+            <button class="bookTripBtn" data-name="رحلة الأقصر وأسوان" style="margin-top: 1rem; background: var(--gold); border: none; padding: 8px 20px; border-radius: 30px;">احجز الآن</button>
+          </div>
+        </div>
+        <div class="trip-card-new" data-aos="flip-right" data-aos-delay="150">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600" style="width:100%; height: 240px; object-fit: cover;">
+          <div style="padding: 1.5rem;">
+            <h3>شرم الشيخ</h3>
+            <p>غوص وسفاري وصحراء ساحرة على البحر الأحمر</p>
+            <button class="bookTripBtn" data-name="شرم الشيخ" style="background: var(--gold); border: none; padding: 8px 20px; border-radius: 30px;">احجز الآن</button>
+          </div>
+        </div>
+        <div class="trip-card-new" data-aos="flip-right" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" style="width:100%; height: 240px; object-fit: cover;">
+          <div style="padding: 1.5rem;">
+            <h3>الغردقة</h3>
+            <p>شواطئ فيروزية وحياة بحرية نابضة بالجمال</p>
+            <button class="bookTripBtn" data-name="الغردقة" style="background: var(--gold); border: none; padding: 8px 20px; border-radius: 30px;">احجز الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans Section Luxury -->
+  <section id="plans" style="padding: 6rem 2rem; background: linear-gradient(120deg, rgba(0,128,128,0.05), rgba(212,175,55,0.05));">
+    <div class="container" style="max-width: 1300px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 4rem;" data-aos="fade-up">
+        <span style="color: var(--gold);">باقات مصممة خصيصاً لك</span>
+        <h2 style="font-size: 2.5rem;">اختر باقة أحلامك</h2>
+      </div>
+      <div class="grid-3">
+        <div class="plan-card-new" data-aos="zoom-in">
+          <div style="background: var(--teal); padding: 2rem; text-align: center; color: white;">
+            <i class="fas fa-sun" style="font-size: 2.5rem;"></i>
+            <h3>الباقة البرونزية</h3>
+            <div style="font-size: 2rem; font-weight: bold;">$499</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <ul style="list-style: none;"><li><i class="fas fa-check-circle" style="color: var(--gold);"></i> 4 ليالي في القاهرة</li><li><i class="fas fa-check-circle" style="color: var(--gold);"></i> جولة الأهرامات</li><li><i class="fas fa-check-circle" style="color: var(--gold);"></i> مرشد سياحي خاص</li></ul>
+            <button class="bookTripBtn" data-name="الباقة البرونزية" style="width:100%; margin-top: 1.5rem; background: var(--gold); border: none; padding: 10px; border-radius: 40px;">احجز الباقة</button>
+          </div>
+        </div>
+        <div class="plan-card-new" data-aos="zoom-in" data-aos-delay="150" style="border: 2px solid var(--gold);">
+          <div style="background: var(--gold-dark); padding: 2rem; text-align: center;">
+            <i class="fas fa-crown" style="font-size: 2.5rem; color: white;"></i>
+            <h3 style="color: white;">الباقة الذهبية</h3>
+            <div style="font-size: 2rem; font-weight: bold; color: white;">$999</div>
+          </div>
+          <div style="padding: 1.5rem;">
+            <ul><li>✓ 7 ليالي فنادق 5 نجوم</li><li>✓ رحلة نيل خاصة</li><li>✓ الغردقة + القاهرة + الأقصر</li><li>✓ سبا مجاني</li></ul>
+            <button class="bookTripBtn" data-name="الباقة الذهبية" style="width:100%; margin-top: 1.5rem; background: var(--gold); border: none; padding: 10px; border-radius: 40px;">احجز الباقة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Minimal -->
+  <section id="gallery" style="padding: 6rem 2rem;">
+    <div class="container" style="max-width: 1300px; margin:0 auto; text-align:center;">
+      <h2 data-aos="fade-up">معرض سحر مصر</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; margin-top: 2rem;">
+        <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=600" style="border-radius: 28px; height: 260px; object-fit: cover;" data-aos="zoom-in">
+        <img src="https://images.unsplash.com/photo-1612833604474-a37f1ca261e3?w=600" style="border-radius: 28px; height: 260px; object-fit: cover;" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=600" style="border-radius: 28px; height: 260px; object-fit: cover;" data-aos="zoom-in" data-aos-delay="200">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" style="padding: 5rem 2rem; background: var(--navy); color: white;">
+    <div class="container" style="max-width: 700px; margin: 0 auto; text-align: center;">
+      <h2>تواصل مع خبراء السفر</h2>
+      <form id="contactForm" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+        <input type="text" id="fullName" placeholder="الاسم الكامل" style="padding: 14px; border-radius: 60px; border: none;" required>
+        <input type="email" id="emailAddress" placeholder="البريد الإلكتروني" style="padding: 14px; border-radius: 60px; border: none;" required>
+        <button type="submit" style="background: var(--gold); border: none; padding: 14px; border-radius: 60px; font-weight: bold;">إرسال الطلب</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background: #06101A; text-align: center; padding: 2rem; color: #aaa;"> عمل الطابة : زينب محمد       <br>   الصف : الثاني ثانوي</footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true, offset: 120 });
+    
+    // Helper Toast
+    function showLuxuryToast(msg, isError = false) {
+      const toast = document.createElement('div');
+      toast.className = 'toast-luxury';
+      toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-gem'}"></i> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 50);
+      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 4000);
+    }
+
+    // Loader Hide
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hide');
+        setTimeout(() => document.getElementById('loader')?.remove(), 800);
+      }, 1800);
+      if (!sessionStorage.getItem('welcomeToast')) {
+        setTimeout(() => showLuxuryToast('مرحباً بك في مصر الخالدة ✨ استعد لأروع رحلة في حياتك'), 2000);
+        sessionStorage.setItem('welcomeToast', 'true');
+      }
+      setTimeout(() => document.getElementById('offerPopup')?.classList.add('open'), 5000);
+    });
+
+    // Dark Mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      showLuxuryToast(isDark ? '🌙 تم تفعيل الوضع الليلي' : '☀️ الوضع النهاري');
+    });
+
+    // Sticky Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Booking Interactions
+    document.querySelectorAll('.bookTripBtn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const trip = btn.getAttribute('data-name') || 'الرحلة';
+        showLuxuryToast(`✅ تم إضافة ${trip} إلى طلباتك! سنتصل بك لتأكيد الحجز.`);
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => btn.style.transform = '', 150);
+      });
+    });
+
+    // Contact Form
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('emailAddress').value.trim();
+      if (!name || !email) { showLuxuryToast('❌ الرجاء ملء جميع الحقول', true); return; }
+      if (!email.includes('@')) { showLuxuryToast('❌ البريد غير صحيح', true); return; }
+      showLuxuryToast(`شكراً ${name}! سيقوم فريقنا بالرد عليك خلال ساعات.`);
+      document.getElementById('contactForm').reset();
+    });
+
+    // Close Popup
+    document.getElementById('closeOfferBtn')?.addEventListener('click', () => {
+      document.getElementById('offerPopup').classList.remove('open');
+      showLuxuryToast('🎁 تم تفعيل خصم 30%! استخدم كود: PHARAOH30');
+    });
+
+    // Chat System
+    const chatFloater = document.getElementById('chatFloater');
+    const chatBox = document.getElementById('chatBox');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    chatFloater.addEventListener('click', () => {
+      chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+      if (chatMessages.children.length === 0) {
+        const welcomeMsg = document.createElement('div');
+        welcomeMsg.textContent = 'مرحباً! أنا مساعد رحلات مصر الخالدة، كيف أخدمك؟ 🤍';
+        welcomeMsg.style.padding = '8px'; welcomeMsg.style.background = 'var(--gold)'; welcomeMsg.style.borderRadius = '18px'; welcomeMsg.style.marginBottom = '8px';
+        chatMessages.appendChild(welcomeMsg);
+      }
+    });
+    chatSend.addEventListener('click', () => {
+      const q = chatInput.value.trim();
+      if (!q) return;
+      const userMsg = document.createElement('div'); userMsg.textContent = `أنت: ${q}`; userMsg.style.textAlign = 'right'; userMsg.style.margin = '6px 0'; userMsg.style.color = '#FFD966';
+      chatMessages.appendChild(userMsg);
+      chatInput.value = '';
+      setTimeout(() => {
+        let reply = 'يمكنك حجز باقة مميزة بخصم 30% الآن! اضغط على زر احجز في الباقات. 🏺';
+        if (q.includes('سعر')) reply = 'أسعار الباقات تبدأ من 499$ وتشمل إقامة كاملة وجولات';
+        else if (q.includes('شرم')) reply = 'شرم الشيخ وجهة رائعة للغوص والاسترخاء، سعر الباقة 899$ حالياً مع تخفيض!';
+        const botMsg = document.createElement('div'); botMsg.textContent = `المساعد: ${reply}`; botMsg.style.background = 'var(--teal)'; botMsg.style.borderRadius = '18px'; botMsg.style.padding = '8px'; botMsg.style.margin = '6px 0';
+        chatMessages.appendChild(botMsg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 500);
+    });
+
+    // Pyramids Canvas Animation
+    const canvas = document.getElementById('pyramidCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    let angle = 0;
+    function drawPyramids() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.fillRect(0, 0, w, h);
+      // Draw 3 glowing pyramids
+      for (let i = 0; i < 3; i++) {
+        const x = w * (0.25 + i * 0.3);
+        const base = 150;
+        const heightPyramid = 200;
+        ctx.beginPath();
+        ctx.moveTo(x, h - 100);
+        ctx.lineTo(x - base/2, h - 100);
+        ctx.lineTo(x, h - 100 - heightPyramid);
+        ctx.lineTo(x + base/2, h - 100);
+        ctx.fillStyle = `rgba(212, 175, 55, ${0.15 + Math.sin(angle + i) * 0.05})`;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212,175,55,0.6)';
+        ctx.stroke();
+      }
+      angle += 0.01;
+      requestAnimationFrame(drawPyramids);
+    }
+    drawPyramids();
+    
+    // Smooth Nav Links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href').substring(1);
+        const target = document.getElementById(targetId);
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>
+</html>
